@@ -1,36 +1,44 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Memory Capsule
 
-## Getting Started
+A config-driven, PIN-protected multimedia keepsake template built with **Next.js 16 (App Router)**, **TypeScript**, **Tailwind CSS v4**, and **Motion**.
 
-First, run the development server:
+Designed as a reusable storytelling engine, `memory-capsule` turns a single typed configuration file into an interactive digital time capsule—adaptable for **baby milestones**, **travel journals**, or **anniversary archives** without modifying UI components.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+🔗 **Live Demo:** https://memory-capsule-chi.vercel.app/
+🔑 **Demo PIN:** `1234`
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Key Features
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+* **Server-Gated PIN Protection:** Verifies a 4-digit PIN via Next.js Server Actions (`verifyPin` / `lockCapsule`) against an environment variable (`CAPSULE_PIN`) and issues an `httpOnly` session cookie.
+* **Single-File Config Architecture (`src/config/capsule.ts`):** All metadata, feature toggles, theme presets, timeline chapters, letters, and guestbook entries live in one strictly typed schema.
+* **Dynamic Theme Engine:** Instant runtime switching across three curated palettes (`warm-cream`, `editorial-sand`, and `midnight-gold`).
+* **Rich Multimedia Timeline:**
+  * Swipeable Polaroid photo carousels with captions
+  * Inline custom audio waveform player for voice notes and ambient clips
+  * Inline video playback support
+  * Live ticking duration/age counter calculated from `meta.startDate`
+* **Interactive Wax-Sealed Letters:** Tap-to-unfold envelope animations powered by `motion/react`.
+* **Family & Friends Guestbook:** Visitors can compose blessings in-browser and copy or share them directly via WhatsApp.
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
+## Architecture Overview
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```text
+src/
+├── app/
+│   ├── actions/auth.ts       # Server Actions for PIN verification & httpOnly cookie management
+│   ├── layout.tsx            # Root layout & typography configuration
+│   └── page.tsx              # Suspense-wrapped server entry checking capsule_unlocked cookie
+├── components/
+│   ├── PinGate.tsx           # 4-digit keypad gate with shake feedback
+│   ├── HeroHeader.tsx        # Live duration counter, theme switcher & lock trigger
+│   ├── HighlightsStrip.tsx   # Horizontal milestone/stat badges
+│   ├── TimelineChapter.tsx   # Scroll-animated cards (Polaroid carousel, audio, video)
+│   ├── EnvelopeLetters.tsx   # Interactive unfolding letters
+│   ├── GuestbookSection.tsx  # Blessing wall + local composer + WhatsApp share
+│   └── MemoryCapsule.tsx     # Main layout orchestrator
+└── config/
+    └── capsule.ts            # Single source of truth (meta, themes, chapters, letters, flags)
